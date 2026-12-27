@@ -1,0 +1,632 @@
+WoofWare.DeterministicCrypto.AeadCipher inherit obj, implements WoofWare.DeterministicCrypto.AeadCipher System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.AeadCipher System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.AeadCipher+AesGcm inherit WoofWare.DeterministicCrypto.AeadCipher
+WoofWare.DeterministicCrypto.AeadCipher+AesGcm.get_Item [method]: unit -> WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.AeadCipher+AesGcm.Item [property]: [read-only] WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.AeadCipher+Tags inherit obj
+WoofWare.DeterministicCrypto.AeadCipher+Tags.AesGcm [static field]: int = 0
+WoofWare.DeterministicCrypto.AeadCipher+Tags.ChaCha20Poly1305 [static field]: int = 1
+WoofWare.DeterministicCrypto.AeadCipher.ChaCha20Poly1305 [static property]: [read-only] WoofWare.DeterministicCrypto.AeadCipher
+WoofWare.DeterministicCrypto.AeadCipher.Equals [method]: (WoofWare.DeterministicCrypto.AeadCipher, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.AeadCipher.get_ChaCha20Poly1305 [static method]: unit -> WoofWare.DeterministicCrypto.AeadCipher
+WoofWare.DeterministicCrypto.AeadCipher.get_IsAesGcm [method]: unit -> bool
+WoofWare.DeterministicCrypto.AeadCipher.get_IsChaCha20Poly1305 [method]: unit -> bool
+WoofWare.DeterministicCrypto.AeadCipher.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.AeadCipher.IsAesGcm [property]: [read-only] bool
+WoofWare.DeterministicCrypto.AeadCipher.IsChaCha20Poly1305 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.AeadCipher.NewAesGcm [static method]: WoofWare.DeterministicCrypto.AesKeySize -> WoofWare.DeterministicCrypto.AeadCipher
+WoofWare.DeterministicCrypto.AeadCipher.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.AeadCipherModule inherit obj
+WoofWare.DeterministicCrypto.AeadCipherModule.keySize [static method]: WoofWare.DeterministicCrypto.AeadCipher -> int
+WoofWare.DeterministicCrypto.AeadCipherModule.NonceSize [static field]: int = 12
+WoofWare.DeterministicCrypto.AeadCipherModule.TagSize [static field]: int = 16
+WoofWare.DeterministicCrypto.AeadKey inherit obj, implements WoofWare.DeterministicCrypto.AeadKey System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.AeadKey.Equals [method]: (WoofWare.DeterministicCrypto.AeadKey, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.AeadKeyModule inherit obj
+WoofWare.DeterministicCrypto.AeadKeyModule.expand [static method]: WoofWare.DeterministicCrypto.AeadCipher -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.AeadKey
+WoofWare.DeterministicCrypto.AeadMessage inherit obj, implements WoofWare.DeterministicCrypto.AeadMessage System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.AeadMessage.Equals [method]: (WoofWare.DeterministicCrypto.AeadMessage, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.AeadMessageModule inherit obj
+WoofWare.DeterministicCrypto.AeadMessageModule.associate [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.AeadMessage -> WoofWare.DeterministicCrypto.AeadMessage
+WoofWare.DeterministicCrypto.AeadMessageModule.create [static method]: WoofWare.DeterministicCrypto.CipherDirection -> WoofWare.DeterministicCrypto.AeadKey -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.AeadMessage
+WoofWare.DeterministicCrypto.AeadMessageModule.direction [static method]: WoofWare.DeterministicCrypto.AeadMessage -> WoofWare.DeterministicCrypto.CipherDirection
+WoofWare.DeterministicCrypto.AeadMessageModule.hasText [static method]: WoofWare.DeterministicCrypto.AeadMessage -> bool
+WoofWare.DeterministicCrypto.AeadMessageModule.key [static method]: WoofWare.DeterministicCrypto.AeadMessage -> WoofWare.DeterministicCrypto.AeadKey
+WoofWare.DeterministicCrypto.AeadMessageModule.tag [static method]: WoofWare.DeterministicCrypto.AeadMessage -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.AeadMessageModule.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.AeadMessage -> (System.Byte System.Collections.Immutable.ImmutableArray * WoofWare.DeterministicCrypto.AeadMessage)
+WoofWare.DeterministicCrypto.AeadMessageModule.verify [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.AeadMessage -> bool
+WoofWare.DeterministicCrypto.AesKeySize inherit obj, implements WoofWare.DeterministicCrypto.AesKeySize System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.AesKeySize System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 3 cases
+WoofWare.DeterministicCrypto.AesKeySize+Tags inherit obj
+WoofWare.DeterministicCrypto.AesKeySize+Tags.Aes128 [static field]: int = 0
+WoofWare.DeterministicCrypto.AesKeySize+Tags.Aes192 [static field]: int = 1
+WoofWare.DeterministicCrypto.AesKeySize+Tags.Aes256 [static field]: int = 2
+WoofWare.DeterministicCrypto.AesKeySize.Aes128 [static property]: [read-only] WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.AesKeySize.Aes192 [static property]: [read-only] WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.AesKeySize.Aes256 [static property]: [read-only] WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.AesKeySize.Equals [method]: (WoofWare.DeterministicCrypto.AesKeySize, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.AesKeySize.get_Aes128 [static method]: unit -> WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.AesKeySize.get_Aes192 [static method]: unit -> WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.AesKeySize.get_Aes256 [static method]: unit -> WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.AesKeySize.get_IsAes128 [method]: unit -> bool
+WoofWare.DeterministicCrypto.AesKeySize.get_IsAes192 [method]: unit -> bool
+WoofWare.DeterministicCrypto.AesKeySize.get_IsAes256 [method]: unit -> bool
+WoofWare.DeterministicCrypto.AesKeySize.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.AesKeySize.IsAes128 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.AesKeySize.IsAes192 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.AesKeySize.IsAes256 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.AesKeySize.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.AesKeySizeModule inherit obj
+WoofWare.DeterministicCrypto.AesKeySizeModule.bytes [static method]: WoofWare.DeterministicCrypto.AesKeySize -> int
+WoofWare.DeterministicCrypto.BlockCipher inherit obj, implements WoofWare.DeterministicCrypto.BlockCipher System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.BlockCipher System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.BlockCipher+Aes inherit WoofWare.DeterministicCrypto.BlockCipher
+WoofWare.DeterministicCrypto.BlockCipher+Aes.get_Item [method]: unit -> WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.BlockCipher+Aes.Item [property]: [read-only] WoofWare.DeterministicCrypto.AesKeySize
+WoofWare.DeterministicCrypto.BlockCipher+Tags inherit obj
+WoofWare.DeterministicCrypto.BlockCipher+Tags.Aes [static field]: int = 0
+WoofWare.DeterministicCrypto.BlockCipher+Tags.TripleDes [static field]: int = 1
+WoofWare.DeterministicCrypto.BlockCipher.Equals [method]: (WoofWare.DeterministicCrypto.BlockCipher, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.BlockCipher.get_IsAes [method]: unit -> bool
+WoofWare.DeterministicCrypto.BlockCipher.get_IsTripleDes [method]: unit -> bool
+WoofWare.DeterministicCrypto.BlockCipher.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.BlockCipher.get_TripleDes [static method]: unit -> WoofWare.DeterministicCrypto.BlockCipher
+WoofWare.DeterministicCrypto.BlockCipher.IsAes [property]: [read-only] bool
+WoofWare.DeterministicCrypto.BlockCipher.IsTripleDes [property]: [read-only] bool
+WoofWare.DeterministicCrypto.BlockCipher.NewAes [static method]: WoofWare.DeterministicCrypto.AesKeySize -> WoofWare.DeterministicCrypto.BlockCipher
+WoofWare.DeterministicCrypto.BlockCipher.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.BlockCipher.TripleDes [static property]: [read-only] WoofWare.DeterministicCrypto.BlockCipher
+WoofWare.DeterministicCrypto.BlockCipherMode inherit obj, implements WoofWare.DeterministicCrypto.BlockCipherMode System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.BlockCipherMode System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 4 cases
+WoofWare.DeterministicCrypto.BlockCipherMode+Tags inherit obj
+WoofWare.DeterministicCrypto.BlockCipherMode+Tags.Cbc [static field]: int = 1
+WoofWare.DeterministicCrypto.BlockCipherMode+Tags.Cfb8 [static field]: int = 2
+WoofWare.DeterministicCrypto.BlockCipherMode+Tags.CfbBlock [static field]: int = 3
+WoofWare.DeterministicCrypto.BlockCipherMode+Tags.Ecb [static field]: int = 0
+WoofWare.DeterministicCrypto.BlockCipherMode.Cbc [static property]: [read-only] WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherMode.Cfb8 [static property]: [read-only] WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherMode.CfbBlock [static property]: [read-only] WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherMode.Ecb [static property]: [read-only] WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherMode.Equals [method]: (WoofWare.DeterministicCrypto.BlockCipherMode, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.BlockCipherMode.get_Cbc [static method]: unit -> WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherMode.get_Cfb8 [static method]: unit -> WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherMode.get_CfbBlock [static method]: unit -> WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherMode.get_Ecb [static method]: unit -> WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherMode.get_IsCbc [method]: unit -> bool
+WoofWare.DeterministicCrypto.BlockCipherMode.get_IsCfb8 [method]: unit -> bool
+WoofWare.DeterministicCrypto.BlockCipherMode.get_IsCfbBlock [method]: unit -> bool
+WoofWare.DeterministicCrypto.BlockCipherMode.get_IsEcb [method]: unit -> bool
+WoofWare.DeterministicCrypto.BlockCipherMode.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.BlockCipherMode.IsCbc [property]: [read-only] bool
+WoofWare.DeterministicCrypto.BlockCipherMode.IsCfb8 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.BlockCipherMode.IsCfbBlock [property]: [read-only] bool
+WoofWare.DeterministicCrypto.BlockCipherMode.IsEcb [property]: [read-only] bool
+WoofWare.DeterministicCrypto.BlockCipherMode.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.BlockCipherModule inherit obj
+WoofWare.DeterministicCrypto.BlockCipherModule.blockSize [static method]: WoofWare.DeterministicCrypto.BlockCipher -> int
+WoofWare.DeterministicCrypto.BlockCipherModule.ivLength [static method]: WoofWare.DeterministicCrypto.BlockCipherMode -> WoofWare.DeterministicCrypto.BlockCipher -> int
+WoofWare.DeterministicCrypto.BlockCipherModule.keySize [static method]: WoofWare.DeterministicCrypto.BlockCipher -> int
+WoofWare.DeterministicCrypto.BlockCipherState inherit obj, implements WoofWare.DeterministicCrypto.BlockCipherState System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.BlockCipherState.Equals [method]: (WoofWare.DeterministicCrypto.BlockCipherState, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.BlockCipherStateModule inherit obj
+WoofWare.DeterministicCrypto.BlockCipherStateModule.cipher [static method]: WoofWare.DeterministicCrypto.BlockCipherState -> WoofWare.DeterministicCrypto.BlockCipher
+WoofWare.DeterministicCrypto.BlockCipherStateModule.create [static method]: WoofWare.DeterministicCrypto.BlockCipher -> WoofWare.DeterministicCrypto.BlockCipherMode -> WoofWare.DeterministicCrypto.CipherDirection -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.BlockCipherState
+WoofWare.DeterministicCrypto.BlockCipherStateModule.heldBack [static method]: WoofWare.DeterministicCrypto.BlockCipherState -> int
+WoofWare.DeterministicCrypto.BlockCipherStateModule.isComplete [static method]: WoofWare.DeterministicCrypto.BlockCipherState -> bool
+WoofWare.DeterministicCrypto.BlockCipherStateModule.mode [static method]: WoofWare.DeterministicCrypto.BlockCipherState -> WoofWare.DeterministicCrypto.BlockCipherMode
+WoofWare.DeterministicCrypto.BlockCipherStateModule.restart [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.BlockCipherState -> WoofWare.DeterministicCrypto.BlockCipherState
+WoofWare.DeterministicCrypto.BlockCipherStateModule.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.BlockCipherState -> (System.Byte System.Collections.Immutable.ImmutableArray * WoofWare.DeterministicCrypto.BlockCipherState)
+WoofWare.DeterministicCrypto.CipherDirection inherit obj, implements WoofWare.DeterministicCrypto.CipherDirection System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.CipherDirection System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.CipherDirection+Tags inherit obj
+WoofWare.DeterministicCrypto.CipherDirection+Tags.Decrypt [static field]: int = 1
+WoofWare.DeterministicCrypto.CipherDirection+Tags.Encrypt [static field]: int = 0
+WoofWare.DeterministicCrypto.CipherDirection.Decrypt [static property]: [read-only] WoofWare.DeterministicCrypto.CipherDirection
+WoofWare.DeterministicCrypto.CipherDirection.Encrypt [static property]: [read-only] WoofWare.DeterministicCrypto.CipherDirection
+WoofWare.DeterministicCrypto.CipherDirection.Equals [method]: (WoofWare.DeterministicCrypto.CipherDirection, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.CipherDirection.get_Decrypt [static method]: unit -> WoofWare.DeterministicCrypto.CipherDirection
+WoofWare.DeterministicCrypto.CipherDirection.get_Encrypt [static method]: unit -> WoofWare.DeterministicCrypto.CipherDirection
+WoofWare.DeterministicCrypto.CipherDirection.get_IsDecrypt [method]: unit -> bool
+WoofWare.DeterministicCrypto.CipherDirection.get_IsEncrypt [method]: unit -> bool
+WoofWare.DeterministicCrypto.CipherDirection.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.CipherDirection.IsDecrypt [property]: [read-only] bool
+WoofWare.DeterministicCrypto.CipherDirection.IsEncrypt [property]: [read-only] bool
+WoofWare.DeterministicCrypto.CipherDirection.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.DigestAlgorithm inherit obj, implements WoofWare.DeterministicCrypto.DigestAlgorithm System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.DigestAlgorithm System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 8 cases
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags inherit obj
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags.Md5 [static field]: int = 0
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags.Sha1 [static field]: int = 1
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags.Sha256 [static field]: int = 2
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags.Sha384 [static field]: int = 3
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags.Sha3_256 [static field]: int = 5
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags.Sha3_384 [static field]: int = 6
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags.Sha3_512 [static field]: int = 7
+WoofWare.DeterministicCrypto.DigestAlgorithm+Tags.Sha512 [static field]: int = 4
+WoofWare.DeterministicCrypto.DigestAlgorithm.Equals [method]: (WoofWare.DeterministicCrypto.DigestAlgorithm, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_IsMd5 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_IsSha1 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_IsSha256 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_IsSha384 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_IsSha3_256 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_IsSha3_384 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_IsSha3_512 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_IsSha512 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Md5 [static method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Sha1 [static method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Sha256 [static method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Sha384 [static method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Sha3_256 [static method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Sha3_384 [static method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Sha3_512 [static method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Sha512 [static method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.DigestAlgorithm.IsMd5 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.IsSha1 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.IsSha256 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.IsSha384 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.IsSha3_256 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.IsSha3_384 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.IsSha3_512 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.IsSha512 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestAlgorithm.Md5 [static property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.Sha1 [static property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.Sha256 [static property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.Sha384 [static property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.Sha3_256 [static property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.Sha3_384 [static property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.Sha3_512 [static property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.Sha512 [static property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestAlgorithm.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.DigestAlgorithmModule inherit obj
+WoofWare.DeterministicCrypto.DigestAlgorithmModule.blockSize [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> int
+WoofWare.DeterministicCrypto.DigestAlgorithmModule.digestSize [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> int
+WoofWare.DeterministicCrypto.DigestState inherit obj, implements WoofWare.DeterministicCrypto.DigestState System.IEquatable, System.Collections.IStructuralEquatable - union type with 6 cases
+WoofWare.DeterministicCrypto.DigestState+Md5 inherit WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState+Md5.get_Item [method]: unit -> WoofWare.DeterministicCrypto.Md5State
+WoofWare.DeterministicCrypto.DigestState+Md5.Item [property]: [read-only] WoofWare.DeterministicCrypto.Md5State
+WoofWare.DeterministicCrypto.DigestState+Sha1 inherit WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState+Sha1.get_Item [method]: unit -> WoofWare.DeterministicCrypto.Sha1State
+WoofWare.DeterministicCrypto.DigestState+Sha1.Item [property]: [read-only] WoofWare.DeterministicCrypto.Sha1State
+WoofWare.DeterministicCrypto.DigestState+Sha256 inherit WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState+Sha256.get_Item [method]: unit -> WoofWare.DeterministicCrypto.Sha256State
+WoofWare.DeterministicCrypto.DigestState+Sha256.Item [property]: [read-only] WoofWare.DeterministicCrypto.Sha256State
+WoofWare.DeterministicCrypto.DigestState+Sha3 inherit WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState+Sha3.get_Item [method]: unit -> WoofWare.DeterministicCrypto.Sha3State
+WoofWare.DeterministicCrypto.DigestState+Sha3.Item [property]: [read-only] WoofWare.DeterministicCrypto.Sha3State
+WoofWare.DeterministicCrypto.DigestState+Sha384 inherit WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState+Sha384.get_Item [method]: unit -> WoofWare.DeterministicCrypto.Sha384State
+WoofWare.DeterministicCrypto.DigestState+Sha384.Item [property]: [read-only] WoofWare.DeterministicCrypto.Sha384State
+WoofWare.DeterministicCrypto.DigestState+Sha512 inherit WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState+Sha512.get_Item [method]: unit -> WoofWare.DeterministicCrypto.Sha512State
+WoofWare.DeterministicCrypto.DigestState+Sha512.Item [property]: [read-only] WoofWare.DeterministicCrypto.Sha512State
+WoofWare.DeterministicCrypto.DigestState+Tags inherit obj
+WoofWare.DeterministicCrypto.DigestState+Tags.Md5 [static field]: int = 0
+WoofWare.DeterministicCrypto.DigestState+Tags.Sha1 [static field]: int = 1
+WoofWare.DeterministicCrypto.DigestState+Tags.Sha256 [static field]: int = 2
+WoofWare.DeterministicCrypto.DigestState+Tags.Sha3 [static field]: int = 5
+WoofWare.DeterministicCrypto.DigestState+Tags.Sha384 [static field]: int = 3
+WoofWare.DeterministicCrypto.DigestState+Tags.Sha512 [static field]: int = 4
+WoofWare.DeterministicCrypto.DigestState.Equals [method]: (WoofWare.DeterministicCrypto.DigestState, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.DigestState.get_IsMd5 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestState.get_IsSha1 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestState.get_IsSha256 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestState.get_IsSha3 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestState.get_IsSha384 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestState.get_IsSha512 [method]: unit -> bool
+WoofWare.DeterministicCrypto.DigestState.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.DigestState.IsMd5 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestState.IsSha1 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestState.IsSha256 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestState.IsSha3 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestState.IsSha384 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestState.IsSha512 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.DigestState.NewMd5 [static method]: WoofWare.DeterministicCrypto.Md5State -> WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState.NewSha1 [static method]: WoofWare.DeterministicCrypto.Sha1State -> WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState.NewSha256 [static method]: WoofWare.DeterministicCrypto.Sha256State -> WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState.NewSha3 [static method]: WoofWare.DeterministicCrypto.Sha3State -> WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState.NewSha384 [static method]: WoofWare.DeterministicCrypto.Sha384State -> WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState.NewSha512 [static method]: WoofWare.DeterministicCrypto.Sha512State -> WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestState.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.DigestStateModule inherit obj
+WoofWare.DeterministicCrypto.DigestStateModule.algorithm [static method]: WoofWare.DeterministicCrypto.DigestState -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.DigestStateModule.digest [static method]: WoofWare.DeterministicCrypto.DigestState -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.DigestStateModule.fresh [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.DigestStateModule.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.DigestState -> WoofWare.DeterministicCrypto.DigestState
+WoofWare.DeterministicCrypto.EcCurve inherit obj, implements WoofWare.DeterministicCrypto.EcCurve System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.EcCurve System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 3 cases
+WoofWare.DeterministicCrypto.EcCurve+Tags inherit obj
+WoofWare.DeterministicCrypto.EcCurve+Tags.P256 [static field]: int = 0
+WoofWare.DeterministicCrypto.EcCurve+Tags.P384 [static field]: int = 1
+WoofWare.DeterministicCrypto.EcCurve+Tags.P521 [static field]: int = 2
+WoofWare.DeterministicCrypto.EcCurve.Equals [method]: (WoofWare.DeterministicCrypto.EcCurve, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.EcCurve.get_IsP256 [method]: unit -> bool
+WoofWare.DeterministicCrypto.EcCurve.get_IsP384 [method]: unit -> bool
+WoofWare.DeterministicCrypto.EcCurve.get_IsP521 [method]: unit -> bool
+WoofWare.DeterministicCrypto.EcCurve.get_P256 [static method]: unit -> WoofWare.DeterministicCrypto.EcCurve
+WoofWare.DeterministicCrypto.EcCurve.get_P384 [static method]: unit -> WoofWare.DeterministicCrypto.EcCurve
+WoofWare.DeterministicCrypto.EcCurve.get_P521 [static method]: unit -> WoofWare.DeterministicCrypto.EcCurve
+WoofWare.DeterministicCrypto.EcCurve.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.EcCurve.IsP256 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.EcCurve.IsP384 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.EcCurve.IsP521 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.EcCurve.P256 [static property]: [read-only] WoofWare.DeterministicCrypto.EcCurve
+WoofWare.DeterministicCrypto.EcCurve.P384 [static property]: [read-only] WoofWare.DeterministicCrypto.EcCurve
+WoofWare.DeterministicCrypto.EcCurve.P521 [static property]: [read-only] WoofWare.DeterministicCrypto.EcCurve
+WoofWare.DeterministicCrypto.EcCurve.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.EcCurveModule inherit obj
+WoofWare.DeterministicCrypto.EcCurveModule.bits [static method]: WoofWare.DeterministicCrypto.EcCurve -> int
+WoofWare.DeterministicCrypto.EcCurveModule.order [static method]: WoofWare.DeterministicCrypto.EcCurve -> bigint
+WoofWare.DeterministicCrypto.EcCurveModule.prime [static method]: WoofWare.DeterministicCrypto.EcCurve -> bigint
+WoofWare.DeterministicCrypto.EcdsaSignature inherit obj, implements WoofWare.DeterministicCrypto.EcdsaSignature System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.EcdsaSignature System.IComparable, System.IComparable, System.Collections.IStructuralComparable
+WoofWare.DeterministicCrypto.EcdsaSignature..ctor [constructor]: (bigint, bigint)
+WoofWare.DeterministicCrypto.EcdsaSignature.Equals [method]: (WoofWare.DeterministicCrypto.EcdsaSignature, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.EcdsaSignature.get_R [method]: unit -> bigint
+WoofWare.DeterministicCrypto.EcdsaSignature.get_S [method]: unit -> bigint
+WoofWare.DeterministicCrypto.EcdsaSignature.R [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.EcdsaSignature.S [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.EcdsaSignatureModule inherit obj
+WoofWare.DeterministicCrypto.EcdsaSignatureModule.hashLength [static method]: WoofWare.DeterministicCrypto.EcCurve -> int
+WoofWare.DeterministicCrypto.EcdsaSignatureModule.isInRange [static method]: WoofWare.DeterministicCrypto.EcCurve -> WoofWare.DeterministicCrypto.EcdsaSignature -> bool
+WoofWare.DeterministicCrypto.EcdsaSignatureModule.maxLength [static method]: WoofWare.DeterministicCrypto.EcCurve -> int
+WoofWare.DeterministicCrypto.EcdsaSignatureModule.ofDer [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.EcdsaSignature option
+WoofWare.DeterministicCrypto.EcdsaSignatureModule.sign [static method]: WoofWare.DeterministicCrypto.EcPrivateKey -> System.Byte System.Collections.Immutable.ImmutableArray -> (int -> 'state -> (System.Byte System.Collections.Immutable.ImmutableArray * 'state)) -> 'state -> (WoofWare.DeterministicCrypto.EcdsaSignature * 'state)
+WoofWare.DeterministicCrypto.EcdsaSignatureModule.toDer [static method]: WoofWare.DeterministicCrypto.EcdsaSignature -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.EcdsaSignatureModule.verify [static method]: WoofWare.DeterministicCrypto.EcPublicKey -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.EcdsaSignature -> bool
+WoofWare.DeterministicCrypto.EcKeyFault inherit obj, implements WoofWare.DeterministicCrypto.EcKeyFault System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.EcKeyFault System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 5 cases
+WoofWare.DeterministicCrypto.EcKeyFault+Tags inherit obj
+WoofWare.DeterministicCrypto.EcKeyFault+Tags.CoordinatesNotReduced [static field]: int = 1
+WoofWare.DeterministicCrypto.EcKeyFault+Tags.PointAtInfinity [static field]: int = 4
+WoofWare.DeterministicCrypto.EcKeyFault+Tags.PointNotOnCurve [static field]: int = 0
+WoofWare.DeterministicCrypto.EcKeyFault+Tags.PrivateNumberNotOfPoint [static field]: int = 3
+WoofWare.DeterministicCrypto.EcKeyFault+Tags.PrivateNumberOutOfRange [static field]: int = 2
+WoofWare.DeterministicCrypto.EcKeyFault.CoordinatesNotReduced [static property]: [read-only] WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.Equals [method]: (WoofWare.DeterministicCrypto.EcKeyFault, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.EcKeyFault.get_CoordinatesNotReduced [static method]: unit -> WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.get_IsCoordinatesNotReduced [method]: unit -> bool
+WoofWare.DeterministicCrypto.EcKeyFault.get_IsPointAtInfinity [method]: unit -> bool
+WoofWare.DeterministicCrypto.EcKeyFault.get_IsPointNotOnCurve [method]: unit -> bool
+WoofWare.DeterministicCrypto.EcKeyFault.get_IsPrivateNumberNotOfPoint [method]: unit -> bool
+WoofWare.DeterministicCrypto.EcKeyFault.get_IsPrivateNumberOutOfRange [method]: unit -> bool
+WoofWare.DeterministicCrypto.EcKeyFault.get_PointAtInfinity [static method]: unit -> WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.get_PointNotOnCurve [static method]: unit -> WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.get_PrivateNumberNotOfPoint [static method]: unit -> WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.get_PrivateNumberOutOfRange [static method]: unit -> WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.EcKeyFault.IsCoordinatesNotReduced [property]: [read-only] bool
+WoofWare.DeterministicCrypto.EcKeyFault.IsPointAtInfinity [property]: [read-only] bool
+WoofWare.DeterministicCrypto.EcKeyFault.IsPointNotOnCurve [property]: [read-only] bool
+WoofWare.DeterministicCrypto.EcKeyFault.IsPrivateNumberNotOfPoint [property]: [read-only] bool
+WoofWare.DeterministicCrypto.EcKeyFault.IsPrivateNumberOutOfRange [property]: [read-only] bool
+WoofWare.DeterministicCrypto.EcKeyFault.PointAtInfinity [static property]: [read-only] WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.PointNotOnCurve [static property]: [read-only] WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.PrivateNumberNotOfPoint [static property]: [read-only] WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.PrivateNumberOutOfRange [static property]: [read-only] WoofWare.DeterministicCrypto.EcKeyFault
+WoofWare.DeterministicCrypto.EcKeyFault.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.EcPrivateKey inherit obj, implements WoofWare.DeterministicCrypto.EcPrivateKey System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.EcPrivateKey System.IComparable, System.IComparable, System.Collections.IStructuralComparable
+WoofWare.DeterministicCrypto.EcPrivateKey.Equals [method]: (WoofWare.DeterministicCrypto.EcPrivateKey, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.EcPrivateKeyModule inherit obj
+WoofWare.DeterministicCrypto.EcPrivateKeyModule.agree [static method]: WoofWare.DeterministicCrypto.EcPrivateKey -> WoofWare.DeterministicCrypto.EcPublicKey -> System.Byte System.Collections.Immutable.ImmutableArray option
+WoofWare.DeterministicCrypto.EcPrivateKeyModule.curve [static method]: WoofWare.DeterministicCrypto.EcPrivateKey -> WoofWare.DeterministicCrypto.EcCurve
+WoofWare.DeterministicCrypto.EcPrivateKeyModule.generate [static method]: WoofWare.DeterministicCrypto.EcCurve -> (int -> 'state -> (System.Byte System.Collections.Immutable.ImmutableArray * 'state)) -> 'state -> (WoofWare.DeterministicCrypto.EcPrivateKey * 'state)
+WoofWare.DeterministicCrypto.EcPrivateKeyModule.number [static method]: WoofWare.DeterministicCrypto.EcPrivateKey -> bigint
+WoofWare.DeterministicCrypto.EcPrivateKeyModule.ofNumber [static method]: WoofWare.DeterministicCrypto.EcCurve -> bigint -> Microsoft.FSharp.Core.FSharpResult<WoofWare.DeterministicCrypto.EcPrivateKey, WoofWare.DeterministicCrypto.EcKeyFault>
+WoofWare.DeterministicCrypto.EcPrivateKeyModule.ofPair [static method]: WoofWare.DeterministicCrypto.EcPublicKey -> bigint -> Microsoft.FSharp.Core.FSharpResult<WoofWare.DeterministicCrypto.EcPrivateKey, WoofWare.DeterministicCrypto.EcKeyFault>
+WoofWare.DeterministicCrypto.EcPrivateKeyModule.publicKey [static method]: WoofWare.DeterministicCrypto.EcPrivateKey -> WoofWare.DeterministicCrypto.EcPublicKey
+WoofWare.DeterministicCrypto.EcPublicKey inherit obj, implements WoofWare.DeterministicCrypto.EcPublicKey System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.EcPublicKey System.IComparable, System.IComparable, System.Collections.IStructuralComparable
+WoofWare.DeterministicCrypto.EcPublicKey.Equals [method]: (WoofWare.DeterministicCrypto.EcPublicKey, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.EcPublicKeyModule inherit obj
+WoofWare.DeterministicCrypto.EcPublicKeyModule.curve [static method]: WoofWare.DeterministicCrypto.EcPublicKey -> WoofWare.DeterministicCrypto.EcCurve
+WoofWare.DeterministicCrypto.EcPublicKeyModule.ofPoint [static method]: WoofWare.DeterministicCrypto.EcCurve -> bigint -> bigint -> Microsoft.FSharp.Core.FSharpResult<WoofWare.DeterministicCrypto.EcPublicKey, WoofWare.DeterministicCrypto.EcKeyFault>
+WoofWare.DeterministicCrypto.EcPublicKeyModule.point [static method]: WoofWare.DeterministicCrypto.EcPublicKey -> (bigint * bigint)
+WoofWare.DeterministicCrypto.Hkdf inherit obj
+WoofWare.DeterministicCrypto.Hkdf.expand [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> int -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Hkdf.extract [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Hkdf.longestOutput [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> int
+WoofWare.DeterministicCrypto.HmacState inherit obj, implements WoofWare.DeterministicCrypto.HmacState System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.HmacState.Equals [method]: (WoofWare.DeterministicCrypto.HmacState, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.HmacStateModule inherit obj
+WoofWare.DeterministicCrypto.HmacStateModule.algorithm [static method]: WoofWare.DeterministicCrypto.HmacState -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.HmacStateModule.create [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.HmacState
+WoofWare.DeterministicCrypto.HmacStateModule.mac [static method]: WoofWare.DeterministicCrypto.HmacState -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.HmacStateModule.restart [static method]: WoofWare.DeterministicCrypto.HmacState -> WoofWare.DeterministicCrypto.HmacState
+WoofWare.DeterministicCrypto.HmacStateModule.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.HmacState -> WoofWare.DeterministicCrypto.HmacState
+WoofWare.DeterministicCrypto.Kbkdf inherit obj
+WoofWare.DeterministicCrypto.Kbkdf.derive [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> int -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Kbkdf.LongestOutput [static field]: int = 536870911
+WoofWare.DeterministicCrypto.Md5 inherit obj
+WoofWare.DeterministicCrypto.Md5.DigestSize [static field]: int = 16
+WoofWare.DeterministicCrypto.Md5.empty [static property]: [read-only] WoofWare.DeterministicCrypto.Md5State
+WoofWare.DeterministicCrypto.Md5.finish [static method]: WoofWare.DeterministicCrypto.Md5State -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Md5.get_empty [static method]: unit -> WoofWare.DeterministicCrypto.Md5State
+WoofWare.DeterministicCrypto.Md5.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.Md5State -> WoofWare.DeterministicCrypto.Md5State
+WoofWare.DeterministicCrypto.Md5State inherit obj, implements WoofWare.DeterministicCrypto.Md5State System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.Md5State.Equals [method]: (WoofWare.DeterministicCrypto.Md5State, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.Pbkdf2 inherit obj
+WoofWare.DeterministicCrypto.Pbkdf2.blockCount [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> int -> int
+WoofWare.DeterministicCrypto.Pbkdf2.derive [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> int -> int -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.RsaDecryptionFailure inherit obj, implements WoofWare.DeterministicCrypto.RsaDecryptionFailure System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaDecryptionFailure System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.RsaDecryptionFailure+Tags inherit obj
+WoofWare.DeterministicCrypto.RsaDecryptionFailure+Tags.BadPadding [static field]: int = 1
+WoofWare.DeterministicCrypto.RsaDecryptionFailure+Tags.CiphertextOutOfRange [static field]: int = 0
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.BadPadding [static property]: [read-only] WoofWare.DeterministicCrypto.RsaDecryptionFailure
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.CiphertextOutOfRange [static property]: [read-only] WoofWare.DeterministicCrypto.RsaDecryptionFailure
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.Equals [method]: (WoofWare.DeterministicCrypto.RsaDecryptionFailure, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.get_BadPadding [static method]: unit -> WoofWare.DeterministicCrypto.RsaDecryptionFailure
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.get_CiphertextOutOfRange [static method]: unit -> WoofWare.DeterministicCrypto.RsaDecryptionFailure
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.get_IsBadPadding [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.get_IsCiphertextOutOfRange [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.IsBadPadding [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.IsCiphertextOutOfRange [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaDecryptionFailure.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.RsaEncryption inherit obj
+WoofWare.DeterministicCrypto.RsaEncryption.decrypt [static method]: WoofWare.DeterministicCrypto.RsaEncryptionScheme -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.RsaPrivateKey -> Microsoft.FSharp.Core.FSharpResult<System.Byte System.Collections.Immutable.ImmutableArray, WoofWare.DeterministicCrypto.RsaDecryptionFailure>
+WoofWare.DeterministicCrypto.RsaEncryption.encryptOaep [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.RsaPublicKey -> System.Byte System.Collections.Immutable.ImmutableArray option
+WoofWare.DeterministicCrypto.RsaEncryption.encryptPkcs1 [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.RsaPublicKey -> (int -> 'state -> (System.Byte System.Collections.Immutable.ImmutableArray * 'state)) -> 'state -> (System.Byte System.Collections.Immutable.ImmutableArray option * 'state)
+WoofWare.DeterministicCrypto.RsaEncryption.maxMessageLength [static method]: WoofWare.DeterministicCrypto.RsaEncryptionScheme -> WoofWare.DeterministicCrypto.RsaPublicKey -> int
+WoofWare.DeterministicCrypto.RsaEncryptionScheme inherit obj, implements WoofWare.DeterministicCrypto.RsaEncryptionScheme System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaEncryptionScheme System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.RsaEncryptionScheme+Oaep inherit WoofWare.DeterministicCrypto.RsaEncryptionScheme
+WoofWare.DeterministicCrypto.RsaEncryptionScheme+Oaep.get_Item [method]: unit -> WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.RsaEncryptionScheme+Oaep.Item [property]: [read-only] WoofWare.DeterministicCrypto.DigestAlgorithm
+WoofWare.DeterministicCrypto.RsaEncryptionScheme+Tags inherit obj
+WoofWare.DeterministicCrypto.RsaEncryptionScheme+Tags.Oaep [static field]: int = 1
+WoofWare.DeterministicCrypto.RsaEncryptionScheme+Tags.Pkcs1 [static field]: int = 0
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.Equals [method]: (WoofWare.DeterministicCrypto.RsaEncryptionScheme, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.get_IsOaep [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.get_IsPkcs1 [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.get_Pkcs1 [static method]: unit -> WoofWare.DeterministicCrypto.RsaEncryptionScheme
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.IsOaep [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.IsPkcs1 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.NewOaep [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> WoofWare.DeterministicCrypto.RsaEncryptionScheme
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.Pkcs1 [static property]: [read-only] WoofWare.DeterministicCrypto.RsaEncryptionScheme
+WoofWare.DeterministicCrypto.RsaEncryptionScheme.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.RsaKeyFault inherit obj, implements WoofWare.DeterministicCrypto.RsaKeyFault System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaKeyFault System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 13 cases
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags inherit obj
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.BadDP [static field]: int = 5
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.BadDQ [static field]: int = 6
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.BadInverseQ [static field]: int = 8
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.BadPublicExponent [static field]: int = 1
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.ExponentsAreNotInverse [static field]: int = 4
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.ModulusIsEven [static field]: int = 10
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.ModulusIsNotProduct [static field]: int = 2
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.ModulusIsPrimePower [static field]: int = 12
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.OutOfRange [static field]: int = 0
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.PrimeIsComposite [static field]: int = 11
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.PrimeIsOne [static field]: int = 3
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.PrimesNotCoprime [static field]: int = 7
+WoofWare.DeterministicCrypto.RsaKeyFault+Tags.PublicExponentNotBelowModulus [static field]: int = 9
+WoofWare.DeterministicCrypto.RsaKeyFault.BadDP [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.BadDQ [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.BadInverseQ [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.BadPublicExponent [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.Equals [method]: (WoofWare.DeterministicCrypto.RsaKeyFault, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.ExponentsAreNotInverse [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_BadDP [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_BadDQ [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_BadInverseQ [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_BadPublicExponent [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_ExponentsAreNotInverse [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsBadDP [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsBadDQ [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsBadInverseQ [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsBadPublicExponent [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsExponentsAreNotInverse [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsModulusIsEven [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsModulusIsNotProduct [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsModulusIsPrimePower [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsOutOfRange [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsPrimeIsComposite [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsPrimeIsOne [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsPrimesNotCoprime [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_IsPublicExponentNotBelowModulus [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyFault.get_ModulusIsEven [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_ModulusIsNotProduct [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_ModulusIsPrimePower [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_OutOfRange [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_PrimeIsComposite [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_PrimeIsOne [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_PrimesNotCoprime [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_PublicExponentNotBelowModulus [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.RsaKeyFault.IsBadDP [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsBadDQ [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsBadInverseQ [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsBadPublicExponent [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsExponentsAreNotInverse [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsModulusIsEven [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsModulusIsNotProduct [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsModulusIsPrimePower [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsOutOfRange [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsPrimeIsComposite [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsPrimeIsOne [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsPrimesNotCoprime [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.IsPublicExponentNotBelowModulus [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyFault.ModulusIsEven [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.ModulusIsNotProduct [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.ModulusIsPrimePower [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.OutOfRange [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.PrimeIsComposite [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.PrimeIsOne [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.PrimesNotCoprime [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.PublicExponentNotBelowModulus [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyFault
+WoofWare.DeterministicCrypto.RsaKeyFault.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.RsaKeyGeneration inherit obj
+WoofWare.DeterministicCrypto.RsaKeyGeneration.generate [static method]: WoofWare.DeterministicCrypto.RsaKeyGenerationMethod -> int -> (int -> 'state -> (System.Byte System.Collections.Immutable.ImmutableArray * 'state)) -> 'state -> (WoofWare.DeterministicCrypto.RsaPrivateKey * 'state)
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod inherit obj, implements WoofWare.DeterministicCrypto.RsaKeyGenerationMethod System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaKeyGenerationMethod System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod+Sp80056B inherit WoofWare.DeterministicCrypto.RsaKeyGenerationMethod
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod+Sp80056B.get_ordersPrimes [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod+Sp80056B.ordersPrimes [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod+Tags inherit obj
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod+Tags.Sp80056B [static field]: int = 1
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod+Tags.Traditional [static field]: int = 0
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.Equals [method]: (WoofWare.DeterministicCrypto.RsaKeyGenerationMethod, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.get_IsSp80056B [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.get_IsTraditional [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.get_Traditional [static method]: unit -> WoofWare.DeterministicCrypto.RsaKeyGenerationMethod
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.IsSp80056B [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.IsTraditional [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.NewSp80056B [static method]: bool -> WoofWare.DeterministicCrypto.RsaKeyGenerationMethod
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.RsaKeyGenerationMethod.Traditional [static property]: [read-only] WoofWare.DeterministicCrypto.RsaKeyGenerationMethod
+WoofWare.DeterministicCrypto.RsaPrivateKey inherit obj, implements WoofWare.DeterministicCrypto.RsaPrivateKey System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaPrivateKey System.IComparable, System.IComparable, System.Collections.IStructuralComparable
+WoofWare.DeterministicCrypto.RsaPrivateKey.Equals [method]: (WoofWare.DeterministicCrypto.RsaPrivateKey, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaPrivateKeyModule inherit obj
+WoofWare.DeterministicCrypto.RsaPrivateKeyModule.numbers [static method]: WoofWare.DeterministicCrypto.RsaPrivateKey -> WoofWare.DeterministicCrypto.RsaPrivateNumbers
+WoofWare.DeterministicCrypto.RsaPrivateKeyModule.ofNumbers [static method]: WoofWare.DeterministicCrypto.RsaPrivateNumbers -> Microsoft.FSharp.Core.FSharpResult<WoofWare.DeterministicCrypto.RsaPrivateKey, WoofWare.DeterministicCrypto.RsaKeyFault>
+WoofWare.DeterministicCrypto.RsaPrivateKeyModule.publicKey [static method]: WoofWare.DeterministicCrypto.RsaPrivateKey -> WoofWare.DeterministicCrypto.RsaPublicKey
+WoofWare.DeterministicCrypto.RsaPrivateNumbers inherit obj, implements WoofWare.DeterministicCrypto.RsaPrivateNumbers System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaPrivateNumbers System.IComparable, System.IComparable, System.Collections.IStructuralComparable
+WoofWare.DeterministicCrypto.RsaPrivateNumbers..ctor [constructor]: (WoofWare.DeterministicCrypto.RsaPublicNumbers, bigint, bigint, bigint, bigint, bigint, bigint)
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.DP [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.DQ [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.Equals [method]: (WoofWare.DeterministicCrypto.RsaPrivateNumbers, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.Exponent [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.get_DP [method]: unit -> bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.get_DQ [method]: unit -> bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.get_Exponent [method]: unit -> bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.get_InverseQ [method]: unit -> bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.get_P [method]: unit -> bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.get_Public [method]: unit -> WoofWare.DeterministicCrypto.RsaPublicNumbers
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.get_Q [method]: unit -> bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.InverseQ [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.P [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.Public [property]: [read-only] WoofWare.DeterministicCrypto.RsaPublicNumbers
+WoofWare.DeterministicCrypto.RsaPrivateNumbers.Q [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.RsaPrivateNumbersModule inherit obj
+WoofWare.DeterministicCrypto.RsaPrivateNumbersModule.toPkcs8 [static method]: WoofWare.DeterministicCrypto.RsaPrivateNumbers -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.RsaPrivateNumbersModule.tryOfPkcs8 [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.RsaPrivateNumbers option
+WoofWare.DeterministicCrypto.RsaPublicKey inherit obj, implements WoofWare.DeterministicCrypto.RsaPublicKey System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaPublicKey System.IComparable, System.IComparable, System.Collections.IStructuralComparable
+WoofWare.DeterministicCrypto.RsaPublicKey.Equals [method]: (WoofWare.DeterministicCrypto.RsaPublicKey, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaPublicKeyModule inherit obj
+WoofWare.DeterministicCrypto.RsaPublicKeyModule.bits [static method]: WoofWare.DeterministicCrypto.RsaPublicKey -> int
+WoofWare.DeterministicCrypto.RsaPublicKeyModule.numbers [static method]: WoofWare.DeterministicCrypto.RsaPublicKey -> WoofWare.DeterministicCrypto.RsaPublicNumbers
+WoofWare.DeterministicCrypto.RsaPublicKeyModule.ofNumbers [static method]: WoofWare.DeterministicCrypto.RsaPublicNumbers -> Microsoft.FSharp.Core.FSharpResult<WoofWare.DeterministicCrypto.RsaPublicKey, WoofWare.DeterministicCrypto.RsaKeyFault>
+WoofWare.DeterministicCrypto.RsaPublicKeyModule.size [static method]: WoofWare.DeterministicCrypto.RsaPublicKey -> int
+WoofWare.DeterministicCrypto.RsaPublicNumbers inherit obj, implements WoofWare.DeterministicCrypto.RsaPublicNumbers System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaPublicNumbers System.IComparable, System.IComparable, System.Collections.IStructuralComparable
+WoofWare.DeterministicCrypto.RsaPublicNumbers..ctor [constructor]: (bigint, bigint)
+WoofWare.DeterministicCrypto.RsaPublicNumbers.Equals [method]: (WoofWare.DeterministicCrypto.RsaPublicNumbers, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaPublicNumbers.get_Modulus [method]: unit -> bigint
+WoofWare.DeterministicCrypto.RsaPublicNumbers.get_PublicExponent [method]: unit -> bigint
+WoofWare.DeterministicCrypto.RsaPublicNumbers.Modulus [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.RsaPublicNumbers.PublicExponent [property]: [read-only] bigint
+WoofWare.DeterministicCrypto.RsaPublicNumbersModule inherit obj
+WoofWare.DeterministicCrypto.RsaPublicNumbersModule.toSubjectPublicKeyInfo [static method]: WoofWare.DeterministicCrypto.RsaPublicNumbers -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.RsaPublicNumbersModule.tryOfSubjectPublicKeyInfo [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.RsaPublicNumbers option
+WoofWare.DeterministicCrypto.RsaSignature inherit obj
+WoofWare.DeterministicCrypto.RsaSignature.hasRoom [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> WoofWare.DeterministicCrypto.RsaSignatureScheme -> WoofWare.DeterministicCrypto.RsaPublicKey -> bool
+WoofWare.DeterministicCrypto.RsaSignature.signPkcs1 [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.RsaPrivateKey -> Microsoft.FSharp.Core.FSharpResult<System.Byte System.Collections.Immutable.ImmutableArray, WoofWare.DeterministicCrypto.RsaSigningFailure>
+WoofWare.DeterministicCrypto.RsaSignature.signPss [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.RsaPrivateKey -> Microsoft.FSharp.Core.FSharpResult<System.Byte System.Collections.Immutable.ImmutableArray, WoofWare.DeterministicCrypto.RsaSigningFailure>
+WoofWare.DeterministicCrypto.RsaSignature.verify [static method]: WoofWare.DeterministicCrypto.DigestAlgorithm -> WoofWare.DeterministicCrypto.RsaSignatureScheme -> System.Byte System.Collections.Immutable.ImmutableArray -> System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.RsaPublicKey -> bool
+WoofWare.DeterministicCrypto.RsaSignatureScheme inherit obj, implements WoofWare.DeterministicCrypto.RsaSignatureScheme System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaSignatureScheme System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.RsaSignatureScheme+Tags inherit obj
+WoofWare.DeterministicCrypto.RsaSignatureScheme+Tags.Pkcs1 [static field]: int = 0
+WoofWare.DeterministicCrypto.RsaSignatureScheme+Tags.Pss [static field]: int = 1
+WoofWare.DeterministicCrypto.RsaSignatureScheme.Equals [method]: (WoofWare.DeterministicCrypto.RsaSignatureScheme, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaSignatureScheme.get_IsPkcs1 [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaSignatureScheme.get_IsPss [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaSignatureScheme.get_Pkcs1 [static method]: unit -> WoofWare.DeterministicCrypto.RsaSignatureScheme
+WoofWare.DeterministicCrypto.RsaSignatureScheme.get_Pss [static method]: unit -> WoofWare.DeterministicCrypto.RsaSignatureScheme
+WoofWare.DeterministicCrypto.RsaSignatureScheme.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.RsaSignatureScheme.IsPkcs1 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaSignatureScheme.IsPss [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaSignatureScheme.Pkcs1 [static property]: [read-only] WoofWare.DeterministicCrypto.RsaSignatureScheme
+WoofWare.DeterministicCrypto.RsaSignatureScheme.Pss [static property]: [read-only] WoofWare.DeterministicCrypto.RsaSignatureScheme
+WoofWare.DeterministicCrypto.RsaSignatureScheme.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.RsaSigningFailure inherit obj, implements WoofWare.DeterministicCrypto.RsaSigningFailure System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.RsaSigningFailure System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.RsaSigningFailure+Tags inherit obj
+WoofWare.DeterministicCrypto.RsaSigningFailure+Tags.KeyTooSmall [static field]: int = 1
+WoofWare.DeterministicCrypto.RsaSigningFailure+Tags.WrongHashLength [static field]: int = 0
+WoofWare.DeterministicCrypto.RsaSigningFailure.Equals [method]: (WoofWare.DeterministicCrypto.RsaSigningFailure, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.RsaSigningFailure.get_IsKeyTooSmall [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaSigningFailure.get_IsWrongHashLength [method]: unit -> bool
+WoofWare.DeterministicCrypto.RsaSigningFailure.get_KeyTooSmall [static method]: unit -> WoofWare.DeterministicCrypto.RsaSigningFailure
+WoofWare.DeterministicCrypto.RsaSigningFailure.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.RsaSigningFailure.get_WrongHashLength [static method]: unit -> WoofWare.DeterministicCrypto.RsaSigningFailure
+WoofWare.DeterministicCrypto.RsaSigningFailure.IsKeyTooSmall [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaSigningFailure.IsWrongHashLength [property]: [read-only] bool
+WoofWare.DeterministicCrypto.RsaSigningFailure.KeyTooSmall [static property]: [read-only] WoofWare.DeterministicCrypto.RsaSigningFailure
+WoofWare.DeterministicCrypto.RsaSigningFailure.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.RsaSigningFailure.WrongHashLength [static property]: [read-only] WoofWare.DeterministicCrypto.RsaSigningFailure
+WoofWare.DeterministicCrypto.Sha1 inherit obj
+WoofWare.DeterministicCrypto.Sha1.DigestSize [static field]: int = 20
+WoofWare.DeterministicCrypto.Sha1.empty [static property]: [read-only] WoofWare.DeterministicCrypto.Sha1State
+WoofWare.DeterministicCrypto.Sha1.finish [static method]: WoofWare.DeterministicCrypto.Sha1State -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Sha1.get_empty [static method]: unit -> WoofWare.DeterministicCrypto.Sha1State
+WoofWare.DeterministicCrypto.Sha1.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.Sha1State -> WoofWare.DeterministicCrypto.Sha1State
+WoofWare.DeterministicCrypto.Sha1State inherit obj, implements WoofWare.DeterministicCrypto.Sha1State System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.Sha1State.Equals [method]: (WoofWare.DeterministicCrypto.Sha1State, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.Sha256 inherit obj
+WoofWare.DeterministicCrypto.Sha256.DigestSize [static field]: int = 32
+WoofWare.DeterministicCrypto.Sha256.empty [static property]: [read-only] WoofWare.DeterministicCrypto.Sha256State
+WoofWare.DeterministicCrypto.Sha256.finish [static method]: WoofWare.DeterministicCrypto.Sha256State -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Sha256.get_empty [static method]: unit -> WoofWare.DeterministicCrypto.Sha256State
+WoofWare.DeterministicCrypto.Sha256.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.Sha256State -> WoofWare.DeterministicCrypto.Sha256State
+WoofWare.DeterministicCrypto.Sha256State inherit obj, implements WoofWare.DeterministicCrypto.Sha256State System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.Sha256State.Equals [method]: (WoofWare.DeterministicCrypto.Sha256State, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.Sha3 inherit obj
+WoofWare.DeterministicCrypto.Sha3.blockSize [static method]: WoofWare.DeterministicCrypto.Sha3Size -> int
+WoofWare.DeterministicCrypto.Sha3.digestSize [static method]: WoofWare.DeterministicCrypto.Sha3Size -> int
+WoofWare.DeterministicCrypto.Sha3.empty [static method]: WoofWare.DeterministicCrypto.Sha3Size -> WoofWare.DeterministicCrypto.Sha3State
+WoofWare.DeterministicCrypto.Sha3.finish [static method]: WoofWare.DeterministicCrypto.Sha3State -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Sha3.size [static method]: WoofWare.DeterministicCrypto.Sha3State -> WoofWare.DeterministicCrypto.Sha3Size
+WoofWare.DeterministicCrypto.Sha3.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.Sha3State -> WoofWare.DeterministicCrypto.Sha3State
+WoofWare.DeterministicCrypto.Sha384 inherit obj
+WoofWare.DeterministicCrypto.Sha384.DigestSize [static field]: int = 48
+WoofWare.DeterministicCrypto.Sha384.empty [static property]: [read-only] WoofWare.DeterministicCrypto.Sha384State
+WoofWare.DeterministicCrypto.Sha384.finish [static method]: WoofWare.DeterministicCrypto.Sha384State -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Sha384.get_empty [static method]: unit -> WoofWare.DeterministicCrypto.Sha384State
+WoofWare.DeterministicCrypto.Sha384.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.Sha384State -> WoofWare.DeterministicCrypto.Sha384State
+WoofWare.DeterministicCrypto.Sha384State inherit obj, implements WoofWare.DeterministicCrypto.Sha384State System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.Sha384State.Equals [method]: (WoofWare.DeterministicCrypto.Sha384State, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.Sha3Size inherit obj, implements WoofWare.DeterministicCrypto.Sha3Size System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.Sha3Size System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 3 cases
+WoofWare.DeterministicCrypto.Sha3Size+Tags inherit obj
+WoofWare.DeterministicCrypto.Sha3Size+Tags.Bits256 [static field]: int = 0
+WoofWare.DeterministicCrypto.Sha3Size+Tags.Bits384 [static field]: int = 1
+WoofWare.DeterministicCrypto.Sha3Size+Tags.Bits512 [static field]: int = 2
+WoofWare.DeterministicCrypto.Sha3Size.Bits256 [static property]: [read-only] WoofWare.DeterministicCrypto.Sha3Size
+WoofWare.DeterministicCrypto.Sha3Size.Bits384 [static property]: [read-only] WoofWare.DeterministicCrypto.Sha3Size
+WoofWare.DeterministicCrypto.Sha3Size.Bits512 [static property]: [read-only] WoofWare.DeterministicCrypto.Sha3Size
+WoofWare.DeterministicCrypto.Sha3Size.Equals [method]: (WoofWare.DeterministicCrypto.Sha3Size, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.Sha3Size.get_Bits256 [static method]: unit -> WoofWare.DeterministicCrypto.Sha3Size
+WoofWare.DeterministicCrypto.Sha3Size.get_Bits384 [static method]: unit -> WoofWare.DeterministicCrypto.Sha3Size
+WoofWare.DeterministicCrypto.Sha3Size.get_Bits512 [static method]: unit -> WoofWare.DeterministicCrypto.Sha3Size
+WoofWare.DeterministicCrypto.Sha3Size.get_IsBits256 [method]: unit -> bool
+WoofWare.DeterministicCrypto.Sha3Size.get_IsBits384 [method]: unit -> bool
+WoofWare.DeterministicCrypto.Sha3Size.get_IsBits512 [method]: unit -> bool
+WoofWare.DeterministicCrypto.Sha3Size.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.Sha3Size.IsBits256 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.Sha3Size.IsBits384 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.Sha3Size.IsBits512 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.Sha3Size.Tag [property]: [read-only] int
+WoofWare.DeterministicCrypto.Sha3State inherit obj, implements WoofWare.DeterministicCrypto.Sha3State System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.Sha3State.Equals [method]: (WoofWare.DeterministicCrypto.Sha3State, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.Sha512 inherit obj
+WoofWare.DeterministicCrypto.Sha512.DigestSize [static field]: int = 64
+WoofWare.DeterministicCrypto.Sha512.empty [static property]: [read-only] WoofWare.DeterministicCrypto.Sha512State
+WoofWare.DeterministicCrypto.Sha512.finish [static method]: WoofWare.DeterministicCrypto.Sha512State -> System.Byte System.Collections.Immutable.ImmutableArray
+WoofWare.DeterministicCrypto.Sha512.get_empty [static method]: unit -> WoofWare.DeterministicCrypto.Sha512State
+WoofWare.DeterministicCrypto.Sha512.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.Sha512State -> WoofWare.DeterministicCrypto.Sha512State
+WoofWare.DeterministicCrypto.Sha512State inherit obj, implements WoofWare.DeterministicCrypto.Sha512State System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.Sha512State.Equals [method]: (WoofWare.DeterministicCrypto.Sha512State, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.Shake inherit obj
+WoofWare.DeterministicCrypto.Shake.blockSize [static method]: WoofWare.DeterministicCrypto.ShakeStrength -> int
+WoofWare.DeterministicCrypto.Shake.empty [static method]: WoofWare.DeterministicCrypto.ShakeStrength -> WoofWare.DeterministicCrypto.ShakeState
+WoofWare.DeterministicCrypto.Shake.output [static method]: WoofWare.DeterministicCrypto.ShakeState -> WoofWare.DeterministicCrypto.ShakeOutput
+WoofWare.DeterministicCrypto.Shake.outputStrength [static method]: WoofWare.DeterministicCrypto.ShakeOutput -> WoofWare.DeterministicCrypto.ShakeStrength
+WoofWare.DeterministicCrypto.Shake.read [static method]: int -> WoofWare.DeterministicCrypto.ShakeOutput -> (System.Byte System.Collections.Immutable.ImmutableArray * WoofWare.DeterministicCrypto.ShakeOutput)
+WoofWare.DeterministicCrypto.Shake.strength [static method]: WoofWare.DeterministicCrypto.ShakeState -> WoofWare.DeterministicCrypto.ShakeStrength
+WoofWare.DeterministicCrypto.Shake.update [static method]: System.Byte System.Collections.Immutable.ImmutableArray -> WoofWare.DeterministicCrypto.ShakeState -> WoofWare.DeterministicCrypto.ShakeState
+WoofWare.DeterministicCrypto.ShakeOutput inherit obj, implements WoofWare.DeterministicCrypto.ShakeOutput System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.ShakeOutput.Equals [method]: (WoofWare.DeterministicCrypto.ShakeOutput, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.ShakeState inherit obj, implements WoofWare.DeterministicCrypto.ShakeState System.IEquatable, System.Collections.IStructuralEquatable
+WoofWare.DeterministicCrypto.ShakeState.Equals [method]: (WoofWare.DeterministicCrypto.ShakeState, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.ShakeStrength inherit obj, implements WoofWare.DeterministicCrypto.ShakeStrength System.IEquatable, System.Collections.IStructuralEquatable, WoofWare.DeterministicCrypto.ShakeStrength System.IComparable, System.IComparable, System.Collections.IStructuralComparable - union type with 2 cases
+WoofWare.DeterministicCrypto.ShakeStrength+Tags inherit obj
+WoofWare.DeterministicCrypto.ShakeStrength+Tags.Bits128 [static field]: int = 0
+WoofWare.DeterministicCrypto.ShakeStrength+Tags.Bits256 [static field]: int = 1
+WoofWare.DeterministicCrypto.ShakeStrength.Bits128 [static property]: [read-only] WoofWare.DeterministicCrypto.ShakeStrength
+WoofWare.DeterministicCrypto.ShakeStrength.Bits256 [static property]: [read-only] WoofWare.DeterministicCrypto.ShakeStrength
+WoofWare.DeterministicCrypto.ShakeStrength.Equals [method]: (WoofWare.DeterministicCrypto.ShakeStrength, System.Collections.IEqualityComparer) -> bool
+WoofWare.DeterministicCrypto.ShakeStrength.get_Bits128 [static method]: unit -> WoofWare.DeterministicCrypto.ShakeStrength
+WoofWare.DeterministicCrypto.ShakeStrength.get_Bits256 [static method]: unit -> WoofWare.DeterministicCrypto.ShakeStrength
+WoofWare.DeterministicCrypto.ShakeStrength.get_IsBits128 [method]: unit -> bool
+WoofWare.DeterministicCrypto.ShakeStrength.get_IsBits256 [method]: unit -> bool
+WoofWare.DeterministicCrypto.ShakeStrength.get_Tag [method]: unit -> int
+WoofWare.DeterministicCrypto.ShakeStrength.IsBits128 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.ShakeStrength.IsBits256 [property]: [read-only] bool
+WoofWare.DeterministicCrypto.ShakeStrength.Tag [property]: [read-only] int

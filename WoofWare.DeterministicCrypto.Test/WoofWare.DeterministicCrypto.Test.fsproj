@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="CoverageSample.fs" />
+    <Compile Include="HostDigest.fs" />
+    <Compile Include="TestBlocks.fs" />
+    <Compile Include="TestDigestState.fs" />
+    <Compile Include="TestHmacState.fs" />
+    <Compile Include="TestPbkdf2.fs" />
+    <Compile Include="TestHkdf.fs" />
+    <Compile Include="TestKbkdf.fs" />
+    <Compile Include="TestSha3.fs" />
+    <Compile Include="TestShake.fs" />
+    <Compile Include="TestBlockCipherState.fs" />
+    <Compile Include="TestAeadMessage.fs" />
+    <Compile Include="TestPrimality.fs" />
+    <Compile Include="TestRsaKey.fs" />
+    <Compile Include="TestRsaSignature.fs" />
+    <Compile Include="TestRsaEncryption.fs" />
+    <Compile Include="TestRsaKeyGeneration.fs" />
+    <Compile Include="TestRandomSource.fs" />
+    <Compile Include="TestEcCurve.fs" />
+    <Compile Include="TestEcKey.fs" />
+    <Compile Include="TestEcdsa.fs" />
+    <Compile Include="TestStateValues.fs" />
+    <Compile Include="TestArguments.fs" />
+    <Compile Include="TestLibraryIsHostFree.fs" />
+    <Compile Include="TestSurface.fs" />
+    <EmbeddedResource Include="hostFreeMembers.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ApiSurface" Version="5.0.11" />
+    <PackageReference Include="FsCheck" Version="3.6.0" />
+    <PackageReference Include="FsUnit" Version="8.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WoofWare.DeterministicCrypto\WoofWare.DeterministicCrypto.fsproj" />
+  </ItemGroup>
+
+</Project>

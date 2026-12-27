@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WoofWare.DeterministicCrypto.Test/WoofWare.DeterministicCrypto.Test.fsproj" />
+  <Project Path="WoofWare.DeterministicCrypto/WoofWare.DeterministicCrypto.fsproj" />
+</Solution>

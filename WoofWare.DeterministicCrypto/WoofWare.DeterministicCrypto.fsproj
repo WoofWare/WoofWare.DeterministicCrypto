@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OtherFlags>$(OtherFlags) --reflectionfree</OtherFlags>
+    <WarnOn>FS3559</WarnOn>
+    <PackageId>WoofWare.DeterministicCrypto</PackageId>
+    <Authors>PatrickStevens</Authors>
+    <Copyright>Copyright (c) Patrick Stevens 2026</Copyright>
+    <Description>Not for protecting real secrets. Cryptographic algorithms as pure functions over immutable state, with randomness as an argument, for simulation, testing and replay: SHA-1, SHA-2, SHA-3, MD5, HMAC, PBKDF2, HKDF, KBKDF, AES, triple DES, ChaCha20-Poly1305, RSA, ECDSA and ECDH.</Description>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/WoofWare/WoofWare.DeterministicCrypto</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>cryptography;deterministic;simulation;testing;sha;aes;rsa;ecdsa</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.fs" />
+    <Compile Include="Argument.fs" />
+    <Compile Include="Blocks.fs" />
+    <Compile Include="RandomSource.fs" />
+    <Compile Include="EcCurve.fs" />
+    <Compile Include="MerkleDamgard.fs" />
+    <Compile Include="Md5.fs" />
+    <Compile Include="Sha1.fs" />
+    <Compile Include="Sha256.fs" />
+    <Compile Include="Sha512.fs" />
+    <Compile Include="Sha3.fs" />
+    <Compile Include="DigestState.fs" />
+    <Compile Include="HmacState.fs" />
+    <Compile Include="Pbkdf2.fs" />
+    <Compile Include="Hkdf.fs" />
+    <Compile Include="Kbkdf.fs" />
+    <Compile Include="Der.fs" />
+    <Compile Include="Primality.fs" />
+    <Compile Include="RsaKey.fs" />
+    <Compile Include="RsaOctets.fs" />
+    <Compile Include="RsaSignature.fs" />
+    <Compile Include="RsaEncryption.fs" />
+    <Compile Include="RsaKeyGeneration.fs" />
+    <Compile Include="EcKey.fs" />
+    <Compile Include="EcdsaSignature.fs" />
+    <Compile Include="CipherDirection.fs" />
+    <Compile Include="AesBlockCipher.fs" />
+    <Compile Include="AesGcmState.fs" />
+    <Compile Include="ChaCha20Poly1305State.fs" />
+    <Compile Include="TripleDesBlockCipher.fs" />
+    <Compile Include="BlockCipherState.fs" />
+    <Compile Include="AeadMessage.fs" />
+    <EmbeddedResource Include="SurfaceBaseline.txt" />
+    <EmbeddedResource Include="version.json" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pinned low, and not left to the SDK, whose own FSharp.Core would become a dependency no older SDK's consumer can satisfy. -->
+    <PackageReference Update="FSharp.Core" Version="6.0.1" />
+  </ItemGroup>
+
+</Project>

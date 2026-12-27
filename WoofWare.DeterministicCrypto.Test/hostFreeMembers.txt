@@ -1,0 +1,137 @@
+# The members outside FSharp.Core that the library may refer to. Each was reviewed: what it gives depends on nothing but its
+# arguments, unless a comment above it says otherwise. "Perhaps" goes before a member that only some builds refer to:
+# Release inlines more than Debug, and a build outside a Git checkout has no commit to give the date of.
+
+System.ArgumentException::.ctor
+System.Array::CopyTo
+System.Array::IndexOf
+# The same on every machine: the runtime's own limit.
+System.Array::get_MaxLength
+System.Buffers.Binary.BinaryPrimitives::ReadUInt32BigEndian
+System.Buffers.Binary.BinaryPrimitives::ReadUInt32LittleEndian
+System.Buffers.Binary.BinaryPrimitives::ReadUInt64BigEndian
+System.Buffers.Binary.BinaryPrimitives::ReadUInt64LittleEndian
+System.Buffers.Binary.BinaryPrimitives::WriteInt32BigEndian
+System.Buffers.Binary.BinaryPrimitives::WriteUInt32BigEndian
+System.Buffers.Binary.BinaryPrimitives::WriteUInt32LittleEndian
+System.Buffers.Binary.BinaryPrimitives::WriteUInt64BigEndian
+System.Buffers.Binary.BinaryPrimitives::WriteUInt64LittleEndian
+System.CodeDom.Compiler.GeneratedCodeAttribute::.ctor
+System.Collections.Generic.IEnumerable`1::GetEnumerator
+System.Collections.Generic.IEnumerator`1::get_Current
+System.Collections.IEnumerator::MoveNext
+System.Collections.Immutable.ImmutableArray::Create
+System.Collections.Immutable.ImmutableArray::CreateBuilder
+System.Collections.Immutable.ImmutableArray::CreateRange
+System.Collections.Immutable.ImmutableArray`1+Builder::Add
+System.Collections.Immutable.ImmutableArray`1+Builder::AddRange
+System.Collections.Immutable.ImmutableArray`1+Builder::MoveToImmutable
+System.Collections.Immutable.ImmutableArray`1+Builder::ToImmutable
+System.Collections.Immutable.ImmutableArray`1+Builder::get_Count
+System.Collections.Immutable.ImmutableArray`1::AddRange
+System.Collections.Immutable.ImmutableArray`1::AsMemory
+System.Collections.Immutable.ImmutableArray`1::AsSpan
+System.Collections.Immutable.ImmutableArray`1::Contains
+System.Collections.Immutable.ImmutableArray`1::CopyTo
+System.Collections.Immutable.ImmutableArray`1::Empty
+System.Collections.Immutable.ImmutableArray`1::Insert
+System.Collections.Immutable.ImmutableArray`1::RemoveAll
+System.Collections.Immutable.ImmutableArray`1::Slice
+System.Collections.Immutable.ImmutableArray`1::get_IsDefault
+System.Collections.Immutable.ImmutableArray`1::get_IsEmpty
+System.Collections.Immutable.ImmutableArray`1::get_Item
+System.Collections.Immutable.ImmutableArray`1::get_Length
+System.Convert::FromHexString
+System.Convert::ToByte
+# The date of the commit, a constant that Nerdbank.GitVersioning writes into ThisAssembly.
+Perhaps System.DateTime::.ctor
+System.Diagnostics.CodeAnalysis.DynamicDependencyAttribute::.ctor
+System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverageAttribute::.ctor
+System.Diagnostics.DebuggableAttribute::.ctor
+System.Diagnostics.DebuggerBrowsableAttribute::.ctor
+System.Diagnostics.DebuggerNonUserCodeAttribute::.ctor
+System.Diagnostics.DebuggerTypeProxyAttribute::.ctor
+# Not get_CurrentCulture.
+System.Globalization.CultureInfo::get_InvariantCulture
+System.IDisposable::Dispose
+# In interpolated strings, for messages: the compiler passes the invariant culture.
+System.IFormattable::ToString
+System.MemoryExtensions::SequenceEqual
+System.Numerics.BigInteger::.ctor
+System.Numerics.BigInteger::Abs
+System.Numerics.BigInteger::GetBitLength
+System.Numerics.BigInteger::GreatestCommonDivisor
+System.Numerics.BigInteger::ModPow
+System.Numerics.BigInteger::Parse
+System.Numerics.BigInteger::Pow
+System.Numerics.BigInteger::Remainder
+System.Numerics.BigInteger::ToByteArray
+# Only in the ToString that the compiler gives a record or a union. The sign of a negative number is the current culture's
+# there, and no public function calls it.
+System.Numerics.BigInteger::ToString
+System.Numerics.BigInteger::get_IsEven
+System.Numerics.BigInteger::get_IsOne
+System.Numerics.BigInteger::get_IsZero
+System.Numerics.BigInteger::get_One
+System.Numerics.BigInteger::get_Sign
+System.Numerics.BigInteger::get_Zero
+System.Numerics.BigInteger::op_Addition
+System.Numerics.BigInteger::op_BitwiseAnd
+System.Numerics.BigInteger::op_BitwiseOr
+System.Numerics.BigInteger::op_Division
+System.Numerics.BigInteger::op_Explicit
+System.Numerics.BigInteger::op_LeftShift
+System.Numerics.BigInteger::op_Modulus
+System.Numerics.BigInteger::op_Multiply
+System.Numerics.BigInteger::op_RightShift
+System.Numerics.BigInteger::op_Subtraction
+System.Numerics.BitOperations::RotateLeft
+System.Object::.ctor
+# As above, or on a type of the library's own.
+System.Object::ToString
+System.Predicate`1::.ctor
+System.ReadOnlyMemory`1::Slice
+System.ReadOnlyMemory`1::get_IsEmpty
+System.ReadOnlyMemory`1::get_Span
+System.ReadOnlySpan`1::.ctor
+System.ReadOnlySpan`1::Slice
+System.ReadOnlySpan`1::ToArray
+System.ReadOnlySpan`1::get_Item
+System.ReadOnlySpan`1::get_Length
+System.Reflection.AssemblyCompanyAttribute::.ctor
+System.Reflection.AssemblyConfigurationAttribute::.ctor
+System.Reflection.AssemblyCopyrightAttribute::.ctor
+System.Reflection.AssemblyDescriptionAttribute::.ctor
+System.Reflection.AssemblyFileVersionAttribute::.ctor
+System.Reflection.AssemblyInformationalVersionAttribute::.ctor
+System.Reflection.AssemblyMetadataAttribute::.ctor
+System.Reflection.AssemblyProductAttribute::.ctor
+System.Reflection.AssemblyTitleAttribute::.ctor
+System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor
+System.Runtime.CompilerServices.InternalsVisibleToAttribute::.ctor
+System.Runtime.CompilerServices.IsReadOnlyAttribute::.ctor
+# Also in the compiler's ToString. It throws if the thread's stack is nearly used up.
+System.Runtime.CompilerServices.RuntimeHelpers::EnsureSufficientExecutionStack
+System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+System.Runtime.Versioning.TargetFrameworkAttribute::.ctor
+System.Span`1::.ctor
+System.Span`1::Slice
+System.String::Concat
+System.Tuple`2::.ctor
+System.Tuple`2::get_Item1
+System.Tuple`2::get_Item2
+System.Tuple`3::.ctor
+System.Tuple`3::get_Item1
+System.Tuple`3::get_Item2
+System.Tuple`3::get_Item3
+System.UInt64::RotateLeft
+System.ValueTuple`2::.ctor
+System.ValueTuple`2::Item1
+System.ValueTuple`2::Item2
+
+Perhaps System.ArgumentNullException::.ctor
+Perhaps System.Array::Copy
+Perhaps System.Array::Empty
+Perhaps System.Exception::.ctor
+# Only in the message of an exception that FSharp.Core's Array.map2 throws.
+Perhaps System.String::Format
