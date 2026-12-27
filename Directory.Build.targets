@@ -1,0 +1,5 @@
+<Project>
+  <!-- Parallel builds can corrupt $GITHUB_ENV when Nerdbank.GitVersioning appends
+       version variables from each project. No workflow reads those variables. -->
+  <Target Name="SetCloudBuildVersionVars" />
+</Project>
